@@ -1,0 +1,111 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.tapferry",
+    "module": "sdk",
+    "version": "1.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-1.1.0.aar",
+          "url": "sdk-1.1.0.aar",
+          "size": 153611,
+          "sha512": "ea941eb8472b7492feb80ca0838c22e3a50044c9053ced3d8d23b4e0395499d93aec4249d349a84739b1f2d1db7945c1c05c8088539afd3aef64981f3d344590",
+          "sha256": "fe672bebce5577fd5310a34491f16f498516618dd991058444865cf35471177f",
+          "sha1": "4904cee4c5c0670aea7b08dc60e7e0afa4d9d95f",
+          "md5": "3d57fdc92530de82868151be039411a0"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.15.0"
+          }
+        },
+        {
+          "group": "androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "4.12.0"
+          }
+        },
+        {
+          "group": "com.android.installreferrer",
+          "module": "installreferrer",
+          "version": {
+            "requires": "2.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-1.1.0.aar",
+          "url": "sdk-1.1.0.aar",
+          "size": 153611,
+          "sha512": "ea941eb8472b7492feb80ca0838c22e3a50044c9053ced3d8d23b4e0395499d93aec4249d349a84739b1f2d1db7945c1c05c8088539afd3aef64981f3d344590",
+          "sha256": "fe672bebce5577fd5310a34491f16f498516618dd991058444865cf35471177f",
+          "sha1": "4904cee4c5c0670aea7b08dc60e7e0afa4d9d95f",
+          "md5": "3d57fdc92530de82868151be039411a0"
+        }
+      ]
+    }
+  ]
+}
