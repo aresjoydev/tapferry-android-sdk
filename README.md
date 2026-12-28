@@ -13,7 +13,19 @@ Unlike most deep link and attribution tools, which require a sales call and an a
 contract, **TapFerry is free to start.** No credit card — all six platform SDKs are
 available the moment you sign up.
 
-**→ [tapferry.com](https://tapferry.com)**
+**→ [tapferry.com](https://tapferry.com/?utm_source=github&utm_medium=readme&utm_campaign=android-sdk)**
+
+## Opens the app from in-app browsers, too
+
+Links shared on KakaoTalk, Naver, LINE, Instagram, or Threads open in the app's built-in
+browser, where Universal Links and App Links often don't fire. TapFerry's link server
+detects the in-app browser and takes the route that works there:
+
+- **KakaoTalk · Naver · LINE (iOS)** — hands the link off to Safari automatically, so the Universal Link fires
+- **Android in-app browsers** — launches the app with an `intent://` URL, falling back to the store if it isn't installed
+- **Instagram · Facebook · Threads and others** — tries your app's custom URL scheme (if registered) and shows an "Open in external browser" guide as a backup
+
+This runs on the link server — no extra SDK code needed.
 
 ## Features
 
@@ -99,6 +111,10 @@ class MainActivity : ComponentActivity() {
     }
 }
 ```
+
+A link can carry up to two extra path values (`https://tapferry.com/{slug}/{code}/PARTNER_001/USER_001`).
+`data.dynamicValues` gives them split by segment (`["PARTNER_001", "USER_001"]`, `null` when absent), and
+`data.params["_dynamic"]` holds the same value joined with `/`.
 
 ### 3. Pull API
 
@@ -201,4 +217,5 @@ See the runnable sample app in the `sample/` directory.
 
 ## License
 
-TapFerry SDK License — Aresjoy Inc. ([LICENSE](LICENSE))
+Proprietary — © 2026 Aresjoy Inc. All rights reserved.
+Use is governed by the [TapFerry Terms of Service](https://tapferry.com/terms). See [LICENSE](LICENSE).

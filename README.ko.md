@@ -11,7 +11,19 @@ TapFerry 딥링크 인프라 서비스를 위한 Android SDK입니다.
 많은 딥링크 · 어트리뷰션 도구가 영업 문의와 연간 계약을 요구하는 것과 달리
 **TapFerry는 무료로 시작합니다.** 카드 등록 없이, 가입 즉시 6개 플랫폼 SDK를 모두 쓸 수 있습니다.
 
-**→ [tapferry.com](https://tapferry.com)**
+**→ [tapferry.com](https://tapferry.com/?lang=ko&utm_source=github&utm_medium=readme&utm_campaign=android-sdk)**
+
+## 인앱 브라우저에서도 앱이 열립니다
+
+카카오톡·네이버·LINE·인스타그램·Threads에 공유된 링크는 각 앱의 내장 브라우저에서 열리고,
+이 환경에서는 Universal Link / App Link가 동작하지 않는 경우가 많습니다. TapFerry 링크 서버는
+인앱 브라우저를 감지해 그 환경에서 동작하는 경로를 고릅니다.
+
+- **카카오톡 · 네이버 · LINE (iOS)** — Safari로 자동 전환해 Universal Link가 동작하게 합니다
+- **Android 인앱 브라우저** — `intent://` URL로 앱을 실행하고, 미설치 시 스토어로 보냅니다
+- **인스타그램 · 페이스북 · Threads 등** — 등록된 커스텀 URL 스킴으로 앱 실행을 시도하고, "외부 브라우저로 열기" 안내를 함께 보여줍니다
+
+링크 서버에서 처리되므로 SDK 코드를 추가할 필요가 없습니다.
 
 ## 특징
 
@@ -97,6 +109,10 @@ class MainActivity : ComponentActivity() {
     }
 }
 ```
+
+링크 뒤에는 경로 값을 최대 두 칸 붙일 수 있습니다(`https://tapferry.com/{slug}/{code}/PARTNER_001/USER_001`).
+`data.dynamicValues`는 칸별 배열(`["PARTNER_001", "USER_001"]`, 값이 없으면 `null`)이고,
+`data.params["_dynamic"]`에는 같은 값이 `/`로 이어져 들어 있습니다.
 
 ### 3. Pull API
 
@@ -199,4 +215,5 @@ Android 6.0 이상에서는 앱 데이터가 Google Drive에 자동 백업됩니
 
 ## 라이선스
 
-TapFerry SDK License — Aresjoy Inc. ([LICENSE](LICENSE))
+전용 라이선스 — © 2026 Aresjoy Inc. All rights reserved.
+사용 조건은 [TapFerry 이용약관](https://tapferry.com/terms?lang=ko)을 따릅니다. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요.
